@@ -4,38 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define SCREEN_W 800
-#define SCREEN_H 600
-#define MAP_W 16
-#define MAP_H 16
-#define FOV (M_PI / 3.0)
-#define MOVE_SPEED 0.05
-#define ROT_SPEED 0.03
-
-static int map[MAP_H][MAP_W] = {
-    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1},
-    {1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1},
-    {1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-};
-
-static double posX = 2.5, posY = 2.5;
-static double dirX = 1.0, dirY = 0.0;
-static double planeX = 0.0, planeY = 0.5;
-
-static int keys[256] = {0};
+#include "raycaster.h"
 
 static void draw_ceiling_floor(void) {
   glColor3f(0.15f, 0.15f, 0.18f);
@@ -174,7 +143,6 @@ static void timer(int value) {
   (void)value;
   update_player();
   glutPostRedisplay();
-  /* Schedule next frame in ~16ms to cap ~60 FPS (vsync-like) */
   glutTimerFunc(16, timer, 0);
 }
 
